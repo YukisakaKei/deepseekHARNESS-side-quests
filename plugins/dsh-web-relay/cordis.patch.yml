@@ -1,0 +1,28 @@
+# dsh-web-relay bundle patch
+#
+# Mount semantics and the package contract are documented in
+# docs/development.md; install commands in docs/local-install.md.
+#
+# Disable or remove the whole bundle, not only the inserted row: the `web`
+# override below must disappear together with the providers it selects.
+- insert:
+    - id: dsh-web-relay
+      name: 'dsh-web-relay'
+      config:
+        baseURL: 'https://api.deepseek.com/v1/tools'
+        apiKeyEnv: DEEPSEEK_API_KEY
+        count: 8
+        needContent: false
+        timeoutMs: 60000
+        snippetMaxChars: 1200
+        fetchEnabled: true
+        contentGuard: true
+- id: web
+  name: '@deepseek-ai/dsh-web'
+  config:
+    searchProvider: relay-search
+    fetchProvider: relay-fetch
+# The built-in page writes the same `web` namespace at higher priority; hide it
+# while this plugin owns the provider selection.
+- id: ui-settings-web-search
+  disabled: true

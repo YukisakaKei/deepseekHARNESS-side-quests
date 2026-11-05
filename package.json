@@ -1,0 +1,19 @@
+{
+  "name": "dsh-plugins",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal DSH plugins. Public source, not published to npm.",
+  "license": "MIT",
+  "workspaces": [
+    "plugins/*"
+  ],
+  "scripts": {
+    "check": "node scripts/check-plugin.mjs",
+    "check:public": "node scripts/check-public.mjs",
+    "test": "node --test \"plugins/*/test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
