@@ -13,7 +13,6 @@
 | `@deepseek-ai/dsh-client-ui-primitives` | `CodeBlock` 等共享 UI 原语 |
 | `@deepseek-ai/dsh-client-ui-slots` | slot 注册与注入 |
 | `@deepseek-ai/dsh-client-locale` | 中英文案注册与绑定 |
-| `@deepseek-ai/dsh-client-runtime` | 浏览器半运行时 |
 | `@deepseek-ai/dsh-web` | 宿主 web seam 与 `ctx.web` 的 provider 注册、选择 |
 | `@deepseek-ai/dsh-credentials` | 凭据解析（`ctx.credentials.resolve`） |
 | `@deepseek-ai/schemastery` | 插件 `Config` 行配置 schema |

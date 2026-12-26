@@ -42,7 +42,7 @@ npm run check:public
 
 ## 边界用例
 
-- `count` 大于 `tool-web` 的 `searchMaxResults`（默认 8）时，模型只看到 8 条。
+- `count` 大于 `tool-web` 的 `searchMaxResults`（默认 10）时，模型只看到 10 条。
 - `baseURL` 末尾带斜杠（`.../v1/tools/`）时按 `.../v1/tools` 处理，不拼出 `//search`。
 - 正文较长（≥600 字）的正常文章即使包含“环境异常”也不判为占位页；短页面仍会触发通用标记。
 - 结果缺 `snippet` 但有 `summary` 时，摘要来自 `summary`。

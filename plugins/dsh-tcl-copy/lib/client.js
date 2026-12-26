@@ -355,6 +355,8 @@ window.__ModuleLoader__.load({
             streaming: !content.eof,
             lineNumbers,
             showHeader: false,
+            copyLabel: tBody('copy'),
+            copiedLabel: tBody('copied'),
             contentRef: scrollportRef,
             wrap
           })

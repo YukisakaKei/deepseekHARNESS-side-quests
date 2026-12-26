@@ -2,9 +2,8 @@
  * dsh-memo-local — 全局备忘库与定时提醒（浏览器半）
  *
  * Registers a global panel (`sidebar.panellist` + `main`) and a wall-clock
- * reminder timer. Reminders use the Desktop preload's `window.Notification`
- * bridge, which shows a silent native Windows toast; clicking it focuses DSH
- * and opens the memo panel.
+ * reminder timer. Reminders use the host-provided `window.Notification` to
+ * show a silent native Windows toast; clicking it opens the memo panel.
  */
 window.__ModuleLoader__.load({
   id: 'dsh-memo-local',

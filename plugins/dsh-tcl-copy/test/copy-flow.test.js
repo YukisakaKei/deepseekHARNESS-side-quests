@@ -305,4 +305,6 @@ test('body mirrors the built-in code toolbar instead of a custom toolbar', () =>
 
   assert.equal(tree.children[1].type.name, 'CodeBlock')
   assert.equal(tree.children[1].props.showHeader, false)
+  assert.equal(tree.children[1].props.copyLabel, 'copy')
+  assert.equal(tree.children[1].props.copiedLabel, 'copied')
 })

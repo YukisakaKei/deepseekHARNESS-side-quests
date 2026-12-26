@@ -66,7 +66,6 @@ plugins/<package-name>/
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-client-runtime",
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-slots",
         "@deepseek-ai/dsh-client-ui-primitives",
@@ -82,7 +81,7 @@ plugins/<package-name>/
 - `dsh.bundle.patch`：安装时 CLI 把包加入 `dsh.profile.bundles`；启动时加载器应用该
   patch 的 `insert` 行。
 - `dsh.client.platform: "web"` + `exports["./client"]`：宿主发现并下发浏览器半。
-- `dsh.client.inject` 是**包级**加载顺序声明，不是服务级依赖。
+- `dsh.client.inject` 是**包级**加载顺序声明，不是服务级依赖；只列宿主实际提供的平台包。
 - 平台包必须由宿主提供，不能打包进插件，否则会出现重复实例。
 - `DESIGN.md` / `TESTING.md` 是仓库文档，不加入 `files`。
 
@@ -343,10 +342,10 @@ ctx.remote.workspaceFiles.readBytes(sessionId, path, {}, signal)
 
 ## 桌面原生通知
 
-Desktop 的 preload 会把 `window.Notification` 替换成走 IPC 的原生通知桥，
-`Notification.permission` 为 `granted`。`new Notification(title, { body, silent: true })`
-显示 Windows toast；点击时主进程恢复并聚焦窗口，页面收到的 `onclick` 可继续导航。
-浏览器版仍是标准 Notification，需要用户授权。该桥不是公开插件 API，
+Desktop 主窗口已获授 `notifications` 权限，`Notification.permission` 为 `granted`。
+`new Notification(title, { body, silent: true })` 直接显示 Windows 原生通知，
+页面收到的 `onclick` 可继续导航（例如打开全局面板）。浏览器版是标准 Notification，
+需要用户授权。通知的呈现与点击聚焦由 Desktop 与系统决定，不是公开插件 API，
 升级 DSH 后需要复核。
 
 ## 生命周期与容错

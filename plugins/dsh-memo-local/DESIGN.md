@@ -25,8 +25,7 @@ DSH 自带的 todo 属于单个 Session，切走会话就看不到；工作时�
    localStorage 代理到 profile 的 `desktop-storage.json`，因此数据跨重启保留，
    且不受普通浏览器站点数据清理影响。
 4. 到点时以空标题调用 `new Notification('', { body, silent: true })`，正文逐行列出
-   未完成事项。Desktop preload 把 `window.Notification` 替换成 IPC 通知桥，
-   主进程用 Electron `Notification` 显示 Windows toast；点击时主进程恢复并聚焦窗口。
+   未完成事项。Desktop 主窗口已获授通知权限，通知直接显示为 Windows 原生通知。
 5. 通知的 `onclick` 再调用 `ctx.layout.selectPanel('dsh-memo-local')`，把面板带到前台。
 
 ## 提醒点
@@ -93,5 +92,5 @@ DSH 自带的 todo 属于单个 Session，切走会话就看不到；工作时�
 
 ## 证据
 
-宿主接口、preload 通知桥与 localStorage 持久化的原始核对材料保存在 `local/`，
+宿主接口、通知与 localStorage 持久化的原始核对材料保存在 `local/`，
 不进入公开仓库。接口摘要见 [docs/development.md](../../docs/development.md)。

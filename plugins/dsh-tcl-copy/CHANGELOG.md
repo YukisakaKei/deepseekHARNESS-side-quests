@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 - 2026-12-26
+
+- 适配 DSH Desktop 0.16.0（内核 `@deepseek-ai/dsh` 0.3.0-rc.2）：`CodeBlock` 传入必填的 `copyLabel` / `copiedLabel`。
+- 移除 `dsh.client.inject` 中已不存在的 `@deepseek-ai/dsh-client-runtime`。
+
 ## 0.1.1 - 2026-10-20
 
 - 预览头部改为复刻内置代码预览：语言标签 + 复制图标 + Tooltip，不再使用自绘工具栏。

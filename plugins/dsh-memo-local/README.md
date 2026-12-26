@@ -35,7 +35,7 @@ DSH 自带的 todo 属于某个会话，换会话就看不到。本插件提供�
 - 到点后弹出**静音**的 Windows 原生通知，只有正文，不带标题。
 - 正文逐行列出所有未完成事项，不加额外说明文字。
 - 没有任何未完成项时，正文显示「暂无待办」。
-- 点击通知会恢复并聚焦 DSH，同时打开备忘面板。
+- 点击通知会打开备忘面板；是否同时把 DSH 窗口带到前台由 Desktop 与系统决定。
 - 面板里的「启用提醒」开关可以随时暂停；「测试通知」不受开关影响，
   用来立即验证通知链路。
 - 同一提醒点用 `dsh-memo.last-slot.v1` 去重，避免同一窗口重复弹出。
@@ -48,19 +48,19 @@ DSH 自带的 todo 属于某个会话，换会话就看不到。本插件提供�
 - 系统睡眠期间不会提醒；唤醒后跨过的提醒点不补报。
 - Windows 专注助手或系统通知设置可能拦截通知，插件无法绕过。
 - 备忘是单行文本，不支持分类、到期日、富文本或跨设备同步。
-- 浏览器版 DSH 使用浏览器通知权限；原生通知桥只在 Desktop 中可用。
+- 浏览器版 DSH 需要用户授予通知权限；Desktop 主窗口默认已授权。
 - 多窗口可能重复通知：Desktop 的 localStorage 在各渲染进程内有独立内存副本，
   去重键的跨窗口同步并不即时。
 
 ## 宿主兼容
 
-- 目标宿主：DSH Desktop 0.12.0 代次，内核 `@deepseek-ai/dsh` 0.2.0-rc.2，profile `web`。
-- 核对日期：2026-10-20；已在 Windows 的 DSH Desktop 0.12.0 安装并手工验证通过。
+- 目标宿主：DSH Desktop 0.16.0 代次，内核 `@deepseek-ai/dsh` 0.3.0-rc.2，profile `web`。
+- 核对日期：2026-12-26；已在 0.16.0 的 `web` profile 验证面板、存储与提醒开关，Desktop 窗口内点击通知的行为需实机复核。
 - 依赖的内置契约：
   - `sidebar.panellist` 与 `main` keyed slot；
   - `slots.register({ locale, inject })` 与 `ctx.effect`；
   - `ctx.layout.selectPanel`；
-  - Desktop preload 注入的 `window.Notification` 原生通知桥；
+  - 宿主授予的 `notifications` 权限与标准 `window.Notification`；
   - Desktop localStorage 持久化（`desktop-storage.json`）。
 - 其它版本未逐一验证；升级 DSH 后按
   [docs/development.md](../../docs/development.md) 的兼容检查清单复核。
@@ -81,7 +81,7 @@ DSH 自带的 todo 属于某个会话，换会话就看不到。本插件提供�
    `[dsh-memo-local] required services unavailable`，确认插件已启用并重启过 DSH。
 2. 到点没有通知：先点面板里的「测试通知」。如果测试也没有，检查 Windows
    通知设置与专注助手；控制台若出现 `[dsh-memo-local] notification failed`，
-   说明通知桥不可用。
+   说明通知不可用。
 3. 备忘数据不见了：确认没有切换 profile，也没有删除 profile 下的
    `desktop-storage.json`。
 4. 同一条提醒弹了两次：通常是有多个 DSH 窗口；关闭多余窗口后重试。

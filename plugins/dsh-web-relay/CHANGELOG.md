@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 - 2026-12-26
+
+- 适配 DSH Desktop 0.16.0（内核 `@deepseek-ai/dsh` 0.3.0-rc.2）：移除 `dsh.client.inject` 中已不存在的 `@deepseek-ai/dsh-client-runtime`。
+- 同步 `dsh-tool-web` 默认上限说明：`searchMaxResults` 10、`searchMaxQueries` 10。
+
 ## 0.1.2 - 2026-11-05
 
 - `baseURL` 末尾的斜杠会被去掉，避免拼出 `.../v1/tools//search` 并收到 404。

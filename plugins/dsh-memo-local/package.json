@@ -1,6 +1,6 @@
 {
   "name": "dsh-memo-local",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "DSH web plugin: a global memo checklist with scheduled Windows notifications.",
   "license": "MIT",
@@ -30,7 +30,6 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-client-runtime",
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-slots",
         "@deepseek-ai/dsh-client-ui-layout",

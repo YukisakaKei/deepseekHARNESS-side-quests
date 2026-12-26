@@ -48,10 +48,11 @@ DSH 内置的「扩展名 → 语言」表不含 `tcl`，`.tcl` 因此落到纯�
 
 ## 宿主兼容
 
-- 目标宿主：DSH Desktop 0.12.0 代次，内核 `@deepseek-ai/dsh` 0.2.0-rc.2，profile `web`。
-- 核对日期：2026-10-20。
+- 目标宿主：DSH Desktop 0.16.0 代次，内核 `@deepseek-ai/dsh` 0.3.0-rc.2，profile `web`。
+- 核对日期：2026-12-26；已在 0.16.0 的 `web` profile 验证预览、渲染器切换与复制链路。
 - 依赖的内置契约：`documentPreviews.register`、`slots.register({ locale })`、
-  `ctx.remote.workspaceFiles.readBytes`、`CodeBlock` / `Tooltip` / 图标原语。
+  `ctx.remote.workspaceFiles.readBytes`、`CodeBlock`（传入 `copyLabel` / `copiedLabel`）/
+  `Tooltip` / 图标原语。
 - 其它版本未逐一验证；升级 DSH 后按
   [docs/development.md](../../docs/development.md) 的兼容检查清单复核。
 

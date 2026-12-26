@@ -59,7 +59,7 @@
 | `fetchEnabled` | true | 是否启用中转站抓取 |
 | `contentGuard` | true | 是否把拦截页、占位页、过短正文判为错误 |
 
-中转站的 `summary` 通常有 500–1500 字，`count` 也受宿主 `searchMaxResults`（默认 8）限制；
+中转站的 `summary` 通常有 500–1500 字，`count` 也受宿主 `searchMaxResults`（默认 10）限制；
 默认值已按这两点取值。`needContent` 只影响搜索接口是否返回正文，摘要仍按
 `summary` → `snippet` → `content` 取值，一般不需要开启。
 
@@ -70,8 +70,8 @@
 
 ## 已知限制
 
-- 宿主 `web_search` 的入参是 `queries` 数组（1–4 条），不是单个字符串。
-- 结果上限由 `dsh-tool-web` 的 `searchMaxResults` 决定（默认 8），本插件的 `count`
+- 宿主 `web_search` 的入参是 `queries` 数组（1–10 条），不是单个字符串。
+- 结果上限由 `dsh-tool-web` 的 `searchMaxResults` 决定（默认 10），本插件的 `count`
   只能小于或等于这个上限。
 - 站点名、权威度、相关度分数不是独立字段，只能拼进摘要文本；hex 编码的站点名会先解码。
 - `web_fetch` 成功时报告 HTTP 200（中转站只返回正文，不返回目标页自身状态）；失败时透传
@@ -88,7 +88,8 @@
 
 ## 宿主兼容
 
-- 目标宿主：DSH Desktop 0.12.0 代次，内核 `@deepseek-ai/dsh` 0.2.1-rc.2，profile `web`。
+- 目标宿主：DSH Desktop 0.16.0 代次，内核 `@deepseek-ai/dsh` 0.3.0-rc.2，profile `web`。
+- 核对日期：2026-12-26；已在 0.16.0 的 `web` profile 验证 provider 注册、行配置读写与 search/fetch 集成。
 - 依赖的内置契约：
   - `ctx.web.registerSearchProvider` / `registerFetchProvider` 与 provider 的
     `id` / `available()` / `search()` / `fetch()`；

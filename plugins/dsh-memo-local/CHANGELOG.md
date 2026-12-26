@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 - 2026-12-26
+
+- 适配 DSH Desktop 0.16.0（内核 `@deepseek-ai/dsh` 0.3.0-rc.2）：移除 `dsh.client.inject` 中已不存在的 `@deepseek-ai/dsh-client-runtime`。
+- 通知使用主窗口标准浏览器通知权限，不再依赖已移除的 Desktop preload 通知桥。
+
 ## 0.1.2 - 2026-10-27
 
 - 包名改为 `dsh-memo-local`，避免与 npm 上的同名第三方插件混淆；功能与存储键不变。
